@@ -3,14 +3,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_user"
         },
         "resource": {
           "type": "user",
-          "userID": "beth@the-smiths.com"
+          "properties": {
+            "userID": "beth@the-smiths.com"
+          }
         }
       },
       "expected": true
@@ -18,14 +20,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_user"
         },
         "resource": {
           "type": "user",
-          "userID": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "properties": {
+            "userID": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          }
         }
       },
       "expected": true
@@ -33,7 +37,7 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_todos"
@@ -47,7 +51,7 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_create_todo"
@@ -61,14 +65,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_update_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "rick@the-citadel.com"
+          "properties": {
+            "ownerID": "rick@the-citadel.com"
+          }
         }
       },
       "expected": true
@@ -76,14 +82,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_update_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "morty@the-citadel.com"
+          "properties": {
+            "ownerID": "morty@the-citadel.com"
+          }
         }
       },
       "expected": true
@@ -91,14 +99,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_delete_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "rick@the-citadel.com"
+          "properties": {
+            "ownerID": "rick@the-citadel.com"
+          }
         }
       },
       "expected": true
@@ -106,30 +116,33 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_delete_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "morty@the-citadel.com"
+          "properties": {
+            "ownerID": "morty@the-citadel.com"
+          }
         }
       },
       "expected": true
     },
-
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_user"
         },
         "resource": {
           "type": "user",
-          "userID": "beth@the-smiths.com"
+          "properties": {
+            "userID": "beth@the-smiths.com"
+          }
         }
       },
       "expected": true
@@ -137,14 +150,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_user"
         },
         "resource": {
           "type": "user",
-          "userID": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "properties": {
+            "userID": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          }
         }
       },
       "expected": true
@@ -152,7 +167,7 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_todos"
@@ -166,7 +181,7 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_create_todo"
@@ -180,14 +195,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_update_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "rick@the-citadel.com"
+          "properties": {
+            "ownerID": "rick@the-citadel.com"
+          }
         }
       },
       "expected": false
@@ -195,14 +212,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_update_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "morty@the-citadel.com"
+          "properties": {
+            "ownerID": "morty@the-citadel.com"
+          }
         }
       },
       "expected": true
@@ -210,14 +229,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_delete_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "rick@the-citadel.com"
+          "properties": {
+            "ownerID": "rick@the-citadel.com"
+          }
         }
       },
       "expected": false
@@ -225,30 +246,33 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_delete_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "morty@the-citadel.com"
+          "properties": {
+            "ownerID": "morty@the-citadel.com"
+          }
         }
       },
       "expected": true
     },
-
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_user"
         },
         "resource": {
           "type": "user",
-          "userID": "beth@the-smiths.com"
+          "properties": {
+            "userID": "beth@the-smiths.com"
+          }
         }
       },
       "expected": true
@@ -256,14 +280,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_user"
         },
         "resource": {
           "type": "user",
-          "userID": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "properties": {
+            "userID": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          }
         }
       },
       "expected": true
@@ -271,7 +297,7 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_todos"
@@ -285,7 +311,7 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_create_todo"
@@ -299,14 +325,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_update_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "rick@the-citadel.com"
+          "properties": {
+            "ownerID": "rick@the-citadel.com"
+          }
         }
       },
       "expected": false
@@ -314,14 +342,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_update_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "summer@the-smiths.com"
+          "properties": {
+            "ownerID": "summer@the-smiths.com"
+          }
         }
       },
       "expected": true
@@ -329,14 +359,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_delete_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "rick@the-citadel.com"
+          "properties": {
+            "ownerID": "rick@the-citadel.com"
+          }
         }
       },
       "expected": false
@@ -344,14 +376,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_delete_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "summer@the-smiths.com"
+          "properties": {
+            "ownerID": "summer@the-smiths.com"
+          }
         }
       },
       "expected": true
@@ -359,14 +393,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_user"
         },
         "resource": {
           "type": "user",
-          "userID": "beth@the-smiths.com"
+          "properties": {
+            "userID": "beth@the-smiths.com"
+          }
         }
       },
       "expected": true
@@ -374,14 +410,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_user"
         },
         "resource": {
           "type": "user",
-          "userID": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "properties": {
+            "userID": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          }
         }
       },
       "expected": true
@@ -389,7 +427,7 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_todos"
@@ -403,7 +441,7 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_create_todo"
@@ -417,14 +455,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_update_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "rick@the-citadel.com"
+          "properties": {
+            "ownerID": "rick@the-citadel.com"
+          }
         }
       },
       "expected": false
@@ -432,14 +472,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_update_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "beth@the-smiths.com"
+          "properties": {
+            "ownerID": "beth@the-smiths.com"
+          }
         }
       },
       "expected": false
@@ -447,14 +489,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_delete_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "rick@the-citadel.com"
+          "properties": {
+            "ownerID": "rick@the-citadel.com"
+          }
         }
       },
       "expected": false
@@ -462,14 +506,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_delete_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "beth@the-smiths.com"
+          "properties": {
+            "ownerID": "beth@the-smiths.com"
+          }
         }
       },
       "expected": false
@@ -477,14 +523,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_user"
         },
         "resource": {
           "type": "user",
-          "userID": "beth@the-smiths.com"
+          "properties": {
+            "userID": "beth@the-smiths.com"
+          }
         }
       },
       "expected": true
@@ -492,14 +540,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_user"
         },
         "resource": {
           "type": "user",
-          "userID": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "properties": {
+            "userID": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          }
         }
       },
       "expected": true
@@ -507,7 +557,7 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_read_todos"
@@ -521,7 +571,7 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_create_todo"
@@ -535,14 +585,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_update_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "rick@the-citadel.com"
+          "properties": {
+            "ownerID": "rick@the-citadel.com"
+          }
         }
       },
       "expected": false
@@ -550,14 +602,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_update_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "jerry@the-smiths.com"
+          "properties": {
+            "ownerID": "jerry@the-smiths.com"
+          }
         }
       },
       "expected": false
@@ -565,14 +619,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_delete_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "rick@the-citadel.com"
+          "properties": {
+            "ownerID": "rick@the-citadel.com"
+          }
         }
       },
       "expected": false
@@ -580,14 +636,16 @@
     {
       "request": {
         "subject": {
-          "identity": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
+          "id": "CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs"
         },
         "action": {
           "name": "can_delete_todo"
         },
         "resource": {
           "type": "todo",
-          "ownerID": "jerry@the-smiths.com"
+          "properties": {
+            "ownerID": "jerry@the-smiths.com"
+          }
         }
       },
       "expected": false
