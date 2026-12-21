@@ -1,0 +1,3 @@
+[files]
+# Generated dependency hashes and the AuthZen interop corpus contain opaque identifiers.
+extend-exclude = ["pnpm-lock.yaml", "test/decisions.json"]

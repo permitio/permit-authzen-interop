@@ -1,0 +1,12 @@
+engineStrict: true
+ignoreScripts: true
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  # Security fixes released on Dec 15 and 16, 2026. Both have passed 24 hours.
+  - fastify@5.12.10 # CVE-2026-154395
+  - permitio@3.1.0 # Removes vulnerable dependencies from the 2.x SDK.
+pmOnFail: error
+savePrefix: ''
+permissions:
+  permitio:
+    skills: false

@@ -1,23 +1,28 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-AUTHZEN_PDP_URL=${1:-https://authzen-proxy.demo.aserto.com}
-NO_COLOR='\033[0m'
-OK_COLOR='\033[32;01m'
-ERR_COLOR='\033[31;01m'
-ATTN_COLOR='\033[33;01m'
+url=${1:-http://127.0.0.1:3000}
+fixtures="$(dirname "$0")/test/decisions.json"
+jq -e '.decisions | type == "array" and length > 0' "$fixtures" >/dev/null
 
-echo ">>> checking decisions"
-cat test/decisions.json | jq -c '.decisions[] ' | (
-    while read BODY; do
-        REQ=$(echo $BODY | jq '.request')
-        EXP=$(echo $BODY | jq '.expected')
-        RSP=$(curl -s -H "Authorization: ${AUTHZEN_PDP_API_KEY}" -H 'content-type:application/json' -d "${REQ}" ${AUTHZEN_PDP_URL}/access/v1/evaluation | jq '.decision // false')
-        if [ "$EXP" = "$RSP" ]; then
-            echo -e "${OK_COLOR}PASS${NO_COLOR} REQ:$(echo ${REQ} | jq -c .)"
-        else
-            echo -e "${ERR_COLOR}FAIL${NO_COLOR} REQ:$(echo ${REQ} | jq -c .) ${ATTN_COLOR}EXP:$(echo ${EXP} | jq -c .)${NO_COLOR}"
-        fi
-    done
-)
-echo "<<< done checking decisions"
-echo -e "\n"
+if [[ -n ${AUTHZEN_PDP_API_KEY:-} && $url != https://* ]]; then
+  echo 'Use an HTTPS gateway URL when sending AUTHZEN_PDP_API_KEY.' >&2
+  exit 1
+fi
+
+jq -c '.decisions[]' "$fixtures" | while IFS= read -r entry; do
+  request=$(jq -c '.request' <<<"$entry")
+  expected=$(jq -r '.expected | select(type == "boolean")' <<<"$entry")
+  decision=$(
+    printf 'Authorization: %s\n' "${AUTHZEN_PDP_API_KEY:-}" |
+      curl --fail --silent --show-error --max-time 30 --header @- \
+        --header 'Content-Type: application/json' --data "$request" \
+        --url "${url%/}/access/v1/evaluation" |
+      jq -r '.decision | select(type == "boolean")'
+  )
+  if [[ -z $decision || $decision != "$expected" ]]; then
+    printf 'Failed %s. Expected %s, got %s\n' "$request" "$expected" "${decision:-no decision}" >&2
+    exit 1
+  fi
+  printf 'PASS %s\n' "$request"
+done

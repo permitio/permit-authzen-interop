@@ -1,36 +1,54 @@
 {
   "name": "permit-authzen-interop",
   "version": "1.0.0",
-  "type": "module",
-  "description": "Permit PDP gateway to support the AuthZen PDP stnadard",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js",
-    "setup": "node setup.js",
-    "dev": "nodemon index.js"
+  "private": true,
+  "description": "AuthZEN gateway for the Permit.io Policy Decision Point",
+  "keywords": [
+    "AuthZEN",
+    "Authorization",
+    "PDP"
+  ],
+  "homepage": "https://github.com/permitio/permit-authzen-interop#readme",
+  "bugs": {
+    "url": "https://github.com/permitio/permit-authzen-interop/issues"
   },
+  "license": "ISC",
+  "author": "gemanor",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/permitio/permit-authzen-interop.git"
   },
-  "keywords": [
-    "Authorization",
-    "AuthZen",
-    "PDP"
-  ],
-  "author": "gemanor",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/permitio/permit-authzen-interop/issues"
+  "type": "module",
+  "imports": {
+    "#gateway": "./gateway.ts",
+    "#ci/*": "./.github/scripts/*"
   },
-  "homepage": "https://github.com/permitio/permit-authzen-interop#readme",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env index.js",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint --deny-warnings .",
+    "setup": "node --env-file-if-exists=.env setup.js",
+    "start": "node --env-file-if-exists=.env index.js",
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
-    "dotenv": "^16.4.5",
-    "fastify": "^4.27.0",
-    "permitio": "^2.7.5"
+    "fastify": "5.12.10",
+    "permitio": "3.1.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.7"
-  }
+    "@j178/prek": "0.6.1",
+    "@types/node": "22.20.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.12.0 || ^26.0.0"
+  },
+  "packageManager": "pnpm@12.29.0"
 }

@@ -1,41 +1,41 @@
-import "dotenv/config";
-import { Permit } from "permitio";
+import { Permit } from 'permitio';
 
 const permit = new Permit({
-  token: process.env.PERMIT_API_KEY,
+  token: process.env['PERMIT_API_KEY'],
+  log: { level: 'silent' },
 });
 
 const resources = async () => {
   await permit.api.resources.create({
-    key: "user",
-    name: "User",
+    key: 'user',
+    name: 'User',
     attributes: {
-      userID: { type: "string" },
+      userID: { type: 'string' },
     },
     actions: {
       can_read_user: {
-        name: "can_read_user",
+        name: 'can_read_user',
       },
     },
   });
   await permit.api.resources.create({
-    key: "todo",
-    name: "Task",
+    key: 'todo',
+    name: 'Task',
     attributes: {
-      ownerID: { type: "string" },
+      ownerID: { type: 'string' },
     },
     actions: {
       can_read_todos: {
-        name: "can_read_todos",
+        name: 'can_read_todos',
       },
       can_update_todo: {
-        name: "can_update_todo",
+        name: 'can_update_todo',
       },
       can_delete_todo: {
-        name: "can_delete_todo",
+        name: 'can_delete_todo',
       },
       can_create_todo: {
-        name: "can_create_todo",
+        name: 'can_create_todo',
       },
     },
   });
@@ -43,144 +43,120 @@ const resources = async () => {
 
 const roles = async () => {
   await permit.api.roles.create({
-    key: "admin",
-    name: "Admin",
+    key: 'admin',
+    name: 'Admin',
     permissions: [
-      "todo:can_read_todos",
-      "todo:can_delete_todo",
-      "todo:can_create_todo",
-      "user:can_read_user",
+      'todo:can_read_todos',
+      'todo:can_delete_todo',
+      'todo:can_create_todo',
+      'user:can_read_user',
     ],
   });
   await permit.api.roles.create({
-    key: "viewer",
-    name: "Viewer",
-    permissions: ["todo:can_read_todos", "user:can_read_user"],
+    key: 'viewer',
+    name: 'Viewer',
+    permissions: ['todo:can_read_todos', 'user:can_read_user'],
   });
   await permit.api.roles.create({
-    key: "editor",
-    name: "Editor",
-    permissions: [
-      "todo:can_read_todos",
-      "todo:can_create_todo",
-      "user:can_read_user",
-    ],
+    key: 'editor',
+    name: 'Editor',
+    permissions: ['todo:can_read_todos', 'todo:can_create_todo', 'user:can_read_user'],
   });
   await permit.api.roles.create({
-    key: "evil_genius",
-    name: "Evil Genius",
+    key: 'evil_genius',
+    name: 'Evil Genius',
     permissions: [
-      "todo:can_read_todos",
-      "todo:can_update_todo",
-      "todo:can_create_todo",
-      "user:can_read_user",
+      'todo:can_read_todos',
+      'todo:can_update_todo',
+      'todo:can_create_todo',
+      'user:can_read_user',
     ],
   });
 };
 
 const abac = async () => {
   await permit.api.conditionSets.create({
-    key: "owned_tasks",
-    name: "Owned Tasks",
-    type: "resourceset",
-    resource_id: "todo",
+    key: 'owned_tasks',
+    name: 'Owned Tasks',
+    type: 'resourceset',
+    resource_id: 'todo',
     conditions: {
-      allOf: [
-        { allOf: [{ "resource.ownerID": { equals: { ref: "user.email" } } }] },
-      ],
+      allOf: [{ allOf: [{ 'resource.ownerID': { equals: { ref: 'user.email' } } }] }],
     },
   });
   await permit.api.conditionSetRules.create({
-    resource_set: "owned_tasks",
-    permission: "todo:can_update_todo",
+    resource_set: 'owned_tasks',
+    permission: 'todo:can_update_todo',
     is_role: true,
-    user_set: "editor",
+    user_set: 'editor',
   });
   await permit.api.conditionSetRules.create({
-    resource_set: "owned_tasks",
-    permission: "todo:can_delete_todo",
+    resource_set: 'owned_tasks',
+    permission: 'todo:can_delete_todo',
     is_role: true,
-    user_set: "editor",
+    user_set: 'editor',
   });
   await permit.api.conditionSetRules.create({
-    resource_set: "owned_tasks",
-    permission: "todo:can_delete_todo",
+    resource_set: 'owned_tasks',
+    permission: 'todo:can_delete_todo',
     is_role: true,
-    user_set: "evil_genius",
+    user_set: 'evil_genius',
   });
   await permit.api.conditionSetRules.create({
-    resource_set: "owned_tasks",
-    permission: "todo:can_update_todo",
+    resource_set: 'owned_tasks',
+    permission: 'todo:can_update_todo',
     is_role: true,
-    user_set: "admin",
+    user_set: 'admin',
   });
 };
 
 const users = async () => {
   const interopUsers = {
     CiRmZDA2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs: {
-      id: "rick@the-citadel.com",
-      name: "Rick Sanchez",
-      email: "rick@the-citadel.com",
-      roles: ["admin", "evil_genius"],
-      picture:
-        "https://www.topaz.sh/assets/templates/citadel/img/Rick%20Sanchez.jpg",
+      first_name: 'Rick',
+      last_name: 'Sanchez',
+      email: 'rick@the-citadel.com',
+      roles: ['admin', 'evil_genius'],
     },
     CiRmZDM2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs: {
-      id: "beth@the-smiths.com",
-      name: "Beth Smith",
-      email: "beth@the-smiths.com",
-      roles: ["viewer"],
-      picture:
-        "https://www.topaz.sh/assets/templates/citadel/img/Beth%20Smith.jpg",
+      first_name: 'Beth',
+      last_name: 'Smith',
+      email: 'beth@the-smiths.com',
+      roles: ['viewer'],
     },
     CiRmZDE2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs: {
-      id: "morty@the-citadel.com",
-      name: "Morty Smith",
-      email: "morty@the-citadel.com",
-      roles: ["editor"],
-      picture:
-        "https://www.topaz.sh/assets/templates/citadel/img/Morty%20Smith.jpg",
+      first_name: 'Morty',
+      last_name: 'Smith',
+      email: 'morty@the-citadel.com',
+      roles: ['editor'],
     },
     CiRmZDI2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs: {
-      id: "summer@the-smiths.com",
-      name: "Summer Smith",
-      email: "summer@the-smiths.com",
-      roles: ["editor"],
-      picture:
-        "https://www.topaz.sh/assets/templates/citadel/img/Summer%20Smith.jpg",
+      first_name: 'Summer',
+      last_name: 'Smith',
+      email: 'summer@the-smiths.com',
+      roles: ['editor'],
     },
     CiRmZDQ2MTRkMy1jMzlhLTQ3ODEtYjdiZC04Yjk2ZjVhNTEwMGQSBWxvY2Fs: {
-      id: "jerry@the-smiths.com",
-      name: "Jerry Smith",
-      email: "jerry@the-smiths.com",
-      roles: ["viewer"],
-      picture:
-        "https://www.topaz.sh/assets/templates/citadel/img/Jerry%20Smith.jpg",
+      first_name: 'Jerry',
+      last_name: 'Smith',
+      email: 'jerry@the-smiths.com',
+      roles: ['viewer'],
     },
   };
-  for (const [key, { id: email, name, roles }] of Object.entries(
-    interopUsers
-  )) {
-    await permit.api.users.create({
-      key,
-      email,
-      first_name: name.split(" ")[0],
-      last_name: name.split(" ")[1],
-    });
-    for (const role of roles) {
-      await permit.api.users.assignRole({
-        user: key,
-        role,
-        tenant: "default",
-      });
+  for (const [key, { roles: assignments, ...profile }] of Object.entries(interopUsers)) {
+    await permit.api.users.create({ key, ...profile });
+    for (const role of assignments) {
+      await permit.api.users.assignRole({ user: key, role, tenant: 'default' });
     }
   }
 };
 
-(async () => {
-  await resources();
-  await roles();
-  await abac();
-  await users();
-})();
+for (const create of [resources, roles, abac, users]) {
+  try {
+    await create();
+  } catch {
+    throw new Error(
+      `Failed to create ${create.name}. Check permissions and use a clean environment.`,
+    );
+  }
+}
