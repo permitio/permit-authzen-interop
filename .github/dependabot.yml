@@ -18,7 +18,8 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday }
-    cooldown: { default-days: 7 }
+    # The wait is for releases that others publish, not for Permit's own actions.
+    cooldown: { default-days: 7, exclude: ['permitio/actions*'] }
     open-pull-requests-limit: 5
     commit-message: { prefix: deps }
     groups:

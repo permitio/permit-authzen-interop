@@ -28,16 +28,30 @@ include `pnpm-lock.yaml` in the same pull request. Keep the examples in the READ
 `test/decisions.json` aligned with any changes to request formats.
 
 The weekly security workflow checks dependencies, scans Git history for secrets and counts
-open Dependabot pull requests. To check its messages locally, use Node.js 24, Bash and jq.
-These tests capture posts locally.
+open Dependabot pull requests. To test the workflows and their scripts locally, use Node.js 24,
+Bash and jq. The tests never call Slack.
 
 ```sh
 pnpm exec tsc -p .github/scripts
 node --test .github/scripts/*.test.ts
-node .github/scripts/slack-previews.ts
 ```
 
-Generated previews stay in the ignored `.github/scripts/slack-previews/` folder.
+## Slack messages
+
+The [`slack-notify`](https://github.com/permitio/actions/tree/main/slack-notify) action words
+and posts the Slack messages of two workflows:
+
+- `security.yml` posts the findings of the weekly scan and what could not be scanned. When there
+  is nothing to report, it posts nothing.
+- `ci.yml` posts that `CI` did not pass on `main`.
+
+To change a message, edit the `config` of its step. The README of the action lists the keys.
+With `dry-run: true` on the step the action posts nothing, sets the message as its output
+`payload`, and fails if the configuration is wrong. The run logs of this repository are public,
+so do not print the message of the security scan.
+
+The last step of both jobs posts a short text when the action did not start. Keep its script the
+same in both workflows. `slack-steps.test.ts` compares them and checks each `config`.
 
 ## Pull requests
 

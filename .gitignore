@@ -23,6 +23,3 @@ report.*.json
 *.keystore
 *.tfstate*
 credentials*
-
-# Local previews generated from the notification tests
-slack-previews/
